@@ -4,9 +4,15 @@ import './App.css';
 const API_KEY = "c0f4423d";
 // Prvi korak je pregledati API dokumentaciju
 // param t => search by title
-// http://www.omdbapi.com/?t=Terminator&apikey=c0f4423d
+// https://www.omdbapi.com/?t=Terminator&apikey=c0f4423d
 
 console.log(process.env.REACT_APP_OMDBAPI_KEY, process.env.REACT_APP_OMDBAPI_URL);
+
+// fetch nije najbolji nacin -> ne pretvara podatke odmah u json
+// -> nema error handling
+fetch("https://www.omdbapi.com/?t=Terminator&apikey=c0f4423d")
+    .then(response => response.json()) // pretvara odgovor u JSON
+    .then(jsonResponse => console.log(jsonResponse));
 
 function App() {
   return (
