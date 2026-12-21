@@ -6,7 +6,7 @@ const Movies = () => {
 
     const [movieName, setMovieName] = useState();
 
-    const searchMovieByTitle = (title) => {
+    const searchMovieByTitle = () => {
     axios.get(`${process.env.REACT_APP_OMDBAPI_URL}?t=${movieName}&apikey=${process.env.REACT_APP_OMDBAPI_KEY}`)
             .then(response => console.log(response.data))
             .catch(error => console.log(error));
