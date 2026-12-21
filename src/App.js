@@ -1,5 +1,6 @@
 import logo from './logo.svg';
 import './App.css';
+import axios from "axios";
 
 const API_KEY = "c0f4423d";
 // Prvi korak je pregledati API dokumentaciju
@@ -8,11 +9,21 @@ const API_KEY = "c0f4423d";
 
 console.log(process.env.REACT_APP_OMDBAPI_KEY, process.env.REACT_APP_OMDBAPI_URL);
 
-// fetch nije najbolji nacin -> ne pretvara podatke odmah u json
-// -> nema error handling
-fetch("https://www.omdbapi.com/?t=Terminator&apikey=c0f4423d")
-    .then(response => response.json()) // pretvara odgovor u JSON
-    .then(jsonResponse => console.log(jsonResponse));
+/**
+ * fetch nije najbolji nacin -> ne pretvara podatke odmah u json
+ *  -> nema error handling
+ *  Axios -> biblioteka koju koristimo za pozivanje API i jednostavniji je kod mnogo
+ *  komanda: 'npm i axios' ili 'npm install axios'
+ *  React query -> odlican takodje (ima cashing), ali mana je sto je kompleksan
+  */
+
+// fetch("https://www.omdbapi.com/?t=Terminator&apikey=c0f4423d")
+//     .then(response => response.json()) // pretvara odgovor u JSON
+//     .then(jsonResponse => console.log(jsonResponse));
+
+axios.get(process.env.REACT_APP_OMDBAPI_URL+"?t=Terminator&apikey="+process.env.REACT_APP_OMDBAPI_KEY)
+    .then(response => console.log(response.data))
+    .catch(error => console.log(error));
 
 function App() {
   return (
