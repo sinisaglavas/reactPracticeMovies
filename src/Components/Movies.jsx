@@ -3,7 +3,7 @@ import axios from "axios";
 import MovieCard from "../Templates/Snippets/MovieCard";
 
 /**
- * useEffect -> uloga: da se neki kod izvrsi kada se ta komponenta renderuje - sprecava infinity loop
+ * useEffect -> uloga: da se neki kod izvrsi kada se ta komponenta renderuje - sprecava infinity loop i poziva se samo jednom
  * React po default-u uvek ucitava sve 2 puta jer je ukljucen <React.StrictMode>
  *     koji proverava dodatno da li radi kod i koristi se u local okruzenju
  */
